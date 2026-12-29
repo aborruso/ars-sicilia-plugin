@@ -1,5 +1,11 @@
 # LOG
 
+## 2026-12-29 - release v0.1.3
+
+- Estensione ricostruita dall'albero del catalogo alla 2026.12.2 (PR #2733): `2026.12.2-local.4c4801d`, dove il commit è di `printing-press-library`, non del repo della CLI.
+- Skill aggiornata: `permalink` arriva già da ricerche, `ddl_iter` e `legge_cronologia`, senza passare da `ddl_get`; `ddl_iter` accetta `data` per i ddl distinti con lo stesso numero. Lo zip del plugin cambia.
+- Prova in WSL con i `.exe` del bundle, via MCP: `ddl_iter` 1251 e 1145, `ddl_get` 1251, `interrogazioni_cerca`, `legge_cronologia` 26/2024 rispondono con `permalink`. macOS non provato e installazione in Claude Desktop da fare.
+
 ## 2026-11-08 - release v0.1.2
 
 - Estensione ricostruita dal sorgente della CLI 2026.11.2 (PR #2439 del catalogo): `2026.11.2-local.f853ee0`. Skill invariata, lo zip del plugin è lo stesso.

@@ -33,7 +33,7 @@ Ogni fatto deve portare al documento da cui viene, nel punto in cui lo dici.
 
 - In una tabella o in una cronologia, la colonna **Fonte** contiene il link di quella riga, con un'etichetta breve: `[sommario 133](url)`, `[scheda ddl](permalink)`, `[convocazione 155](url)`. Un'etichetta senza link («sommario») costringe chi legge a cercare la riga corrispondente altrove.
 - Quali URL usare:
-  - atti (ddl, leggi, interrogazioni, mozioni, ordini del giorno, risoluzioni, interpellanze): il **`permalink`** restituito da `*_get`. Le righe che vengono da `ddl_iter` si collegano al `permalink` della scheda del ddl (`ddl_get`), **mai** all'`url` degli eventi di `ddl_iter`: è un indirizzo `icaro/doc...jsp?icaQueryId=...` che vale solo per la sessione di ricerca e, aperto più tardi, non porta all'atto;
+  - atti (ddl, leggi, interrogazioni, mozioni, ordini del giorno, risoluzioni, interpellanze): il **`permalink`**, che arriva già nelle righe di `*_cerca`, in `*_get`, in `legge_cronologia` e nella radice di `ddl_iter`. Le righe di `ddl_iter` si collegano a quel `permalink`, **mai** all'`url` degli eventi di `ddl_iter`: è un indirizzo `icaro/doc...jsp?icaQueryId=...` che vale solo per la sessione di ricerca e, aperto più tardi, non porta all'atto;
   - sommari di commissione (`/bd/sommari/scheda/...`), convocazioni (`/bd/convocazioni/results/<id>`) e resoconti d'aula: il loro `url`, oppure `pdf_url` per il testo stenografico.
 - Se una riga non ha un URL stabile, scrivi la fonte per esteso (archivio, numero, data) invece di un link che non funzionerà.
 - In fondo puoi aggiungere l'elenco «Fonti» come riepilogo, ma i link restano anche nelle righe.
@@ -45,6 +45,8 @@ Ogni fatto deve portare al documento da cui viene, nel punto in cui lo dici.
 1. Se la notizia dà il numero: `ddl_get` (`legisl`, `numero`), poi `ddl_iter` (`args: "18 <numero>"`).
 2. Se dà solo l'argomento: `ddl_cerca` con `frase` (la locuzione esatta, per esempio `"aree idonee"`) e `anno`. `testo` cerca le parole in qualunque punto del documento e porta molto rumore; `frase` è quasi sempre la scelta giusta.
 3. Se dà la data di una seduta di commissione ma non il numero dell'atto: `commissioni_sommari` con `legisl` e `data` (`"2024-09-17"`). Il sommario nomina i disegni di legge esaminati quel giorno.
+
+A volte lo stesso numero indica due disegni di legge distinti (nella XVIII il 1145): l'avviso li elenca con titolo e data. Scegli quello giusto passando a `ddl_iter` anche `data` (`"16.06.26"`).
 
 In `ddl_iter` tieni sempre `titolo` fra i campi: dice cosa è successo, mentre `data`, `fase`, `sede` e `seduta` dicono solo quando e dove. La data di un articolo di giornale è di solito il giorno dopo la seduta.
 
