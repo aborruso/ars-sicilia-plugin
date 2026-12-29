@@ -1,5 +1,9 @@
 # LOG
 
+## 2026-12-29 - versione del bundle senza suffisso dal rilascio
+
+- `scripts/build-mcpb.sh` aggiunge `-local.<sha>` solo se il sorgente non coincide con il commit del rilascio (nota della issue #1). Provato il calcolo della versione: albero del catalogo → `2026.12.2`; repo personale, file modificato, file nuovo → con suffisso. Vale dalla prossima release: la v0.1.3 resta `2026.12.2-local.4c4801d`. Per avere la versione pulita il bundle va costruito dal clone del catalogo.
+
 ## 2026-12-29 - release v0.1.3
 
 - Estensione ricostruita dall'albero del catalogo alla 2026.12.2 (PR #2733): `2026.12.2-local.4c4801d`, dove il commit è di `printing-press-library`, non del repo della CLI.
