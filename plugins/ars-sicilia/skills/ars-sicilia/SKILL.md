@@ -59,7 +59,7 @@ Per la scheda di una legge usa `leggi_cerca` con `legisl`, `numero` e `anno`. `l
 ### Sedute d'aula e di commissione
 
 - Aula: `resoconti_cerca` (`legisl` con `data`, `numero` o `oratore`), poi `resoconti_get` per la scheda, con il PDF del resoconto stenografico (`pdf_url`), chi ha presieduto e chi ha parlato. Una seduta che dura più giorni (le finanziarie) è archiviata al giorno di apertura: se la ricerca per data del voto è vuota, cerca per numero di seduta.
-- Commissioni: `commissioni_sommari` e `commissioni_convocazioni`. **Il numero di seduta riparte in ogni commissione**: con `numero` passa sempre anche `commissione` (`"SECONDA"`, `"Bilancio"`) o `codcom` (1-6). `ddl_iter` riporta la commissione nel campo `sede` accanto al numero della seduta.
+- Commissioni: `commissioni_sommari` e `commissioni_convocazioni`. **Il numero di seduta riparte in ogni commissione**: con `numero` passa sempre anche `commissione` (`"SECONDA"`, `"II"`, `"Bilancio"`) o `codcom` (1-6). `ddl_iter` riporta la commissione nel campo `sede` accanto al numero della seduta.
 - Su questi archivi restringi sempre (numero, poi anno, poi commissione): le risposte grandi arrivano troncate.
 
 ### Atti ispettivi e di indirizzo
@@ -67,7 +67,7 @@ Per la scheda di una legge usa `leggi_cerca` con `legisl`, `numero` e `anno`. `l
 `interrogazioni_cerca`, `interpellanze_cerca`, `mozioni_cerca`, `odg_cerca`, `risoluzioni_cerca`, con i rispettivi `*_get`.
 
 - Per un atto di cui conosci il numero usa `numero`, non `testo`: col testo arrivano tutti i documenti che citano quel numero.
-- **Le risoluzioni sono numerate per commissione** (1/I, 1/II): lo stesso numero indica atti diversi. Usa `risoluzioni_cerca` con `numero` e `commissione` (`"PRIMA"`..`"SESTA"` o una parola della denominazione; la sigla romana `"I"` non trova nulla).
+- **Le risoluzioni sono numerate per commissione** (1/I, 1/II): lo stesso numero indica atti diversi. Usa `risoluzioni_cerca` con `numero` e `commissione` (`"PRIMA"`, `"I"` o `"1"`, oppure una parola della denominazione).
 - `firmatario` vuole il nome come lo scrive il portale: `ddl_firmatari` con `legisl` e `search` lo trova.
 
 ### Deputati, gruppi, commissioni

@@ -1,5 +1,11 @@
 # LOG
 
+## 2026-12-31 - release v0.1.4
+
+- Estensione ricostruita dal clone del catalogo alla 2026.12.4 (PR #2739 e #2746): per la prima volta la versione del bundle è senza suffisso.
+- Skill: la commissione si può indicare anche con il numero romano o la cifra (`"I"`, `"1"`); tolta la nota che diceva il contrario. Lo zip del plugin cambia.
+- Prova in WSL con i `.exe` del bundle, via MCP: 56 strumenti; `risoluzioni_cerca` con `"I"`, `commissioni_sommari` con `"VI"` e `biblioteca_multimediali` rispondono. macOS non provato e installazione in Claude Desktop da fare.
+
 ## 2026-12-29 - versione del bundle senza suffisso dal rilascio
 
 - `scripts/build-mcpb.sh` aggiunge `-local.<sha>` solo se il sorgente non coincide con il commit del rilascio (nota della issue #1). Provato il calcolo della versione: albero del catalogo → `2026.12.2`; repo personale, file modificato, file nuovo → con suffisso. Vale dalla prossima release: la v0.1.3 resta `2026.12.2-local.4c4801d`. Per avere la versione pulita il bundle va costruito dal clone del catalogo.
