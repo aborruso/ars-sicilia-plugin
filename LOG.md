@@ -1,5 +1,10 @@
 # LOG
 
+## 2027-01-02 - release v0.1.5
+
+- Estensione ricostruita dal clone del catalogo alla 2027.1.1 (PR #2750). Skill invariata, lo zip del plugin è lo stesso della v0.1.4.
+- Prova in WSL con i `.exe` del bundle: il server MCP elenca 56 strumenti, la CLI sull'interrogazione 18/1060 riporta `nota` con la scheda non letta. macOS non provato e installazione in Claude Desktop da fare.
+
 ## 2026-12-31 - release v0.1.4
 
 - Estensione ricostruita dal clone del catalogo alla 2026.12.4 (PR #2739 e #2746): per la prima volta la versione del bundle è senza suffisso.
